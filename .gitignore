@@ -1,0 +1,35 @@
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+coverage/
+*.log
+*.tmp
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+private-photos/
+personal-test-photos/
+.DS_Store
+Thumbs.db
+dist-web/
+.lab-out/
+.lab-images/
+# optional experiment builds (e.g. dist-web-fullscreen): never committed, never part of the production upload
+dist-web-*/
+# local scratch, editor and tool state, credentials (never committed)
+*.bak
+*.swp
+*.orig
+.idea/
+.vscode/
+.claude/
+.npmrc
+credentials*.json
+*.p12
+*.pfx
+.dev.vars

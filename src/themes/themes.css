@@ -1,0 +1,15 @@
+body{isolation:isolate}
+.world{position:fixed;z-index:-1;inset:0;pointer-events:none;overflow:hidden;background-color:#e7e2ef;background-position:center;background-size:auto 100%;background-repeat:repeat-x}
+
+
+
+
+@keyframes world-pulse{from{opacity:.2}to{opacity:.9}}
+@media(min-aspect-ratio:1/1){.world{background-size:auto max(100%,54vw)}}
+@media(max-aspect-ratio:3/5){.world{background-size:100% 100%;background-color:var(--sky,#dfdbec)}}
+@media(prefers-reduced-motion:reduce){}
+
+.decoDrawer .drawerTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.themePicker label{display:flex;align-items:center;font-size:12px;text-align:left;margin-bottom:7px}.themePicker input{accent-color:#aa5887}
+.themeChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.themeChoices button{line-height:1.2;font-size:11px;overflow:hidden}.themeChoices i{display:block;width:100%;aspect-ratio:1.55;background-size:100% 100%;background-position:center;margin-bottom:4px;border-radius:4px}
+@media(max-width:400px){.themeChoices{grid-template-columns:1fr}.themeChoices button{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:2px}.themeChoices i{margin:0;aspect-ratio:1}}

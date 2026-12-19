@@ -1,0 +1,7 @@
+/* Zen hidden eye layer: sits above the wallpaper (.world, z-index -1, earlier in the document) and below everything else; never takes a click. */
+.zenEyeLayer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;container-type:size;contain:strict}
+/* .zenFrame = exactly the box the wallpaper picture is painted in: background-size:cover, centred horizontally, 10% from the top (src/release.css, .world.zen). The two files are used by orientation, like the wallpaper. */
+.zenFrame{position:absolute;left:50%;transform:translateX(-50%);width:max(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);top:calc((100cqh - max(calc(100cqw / var(--ar)),100cqh)) * .1)}
+.zenFrame.m{display:none}
+@media (orientation:portrait){.zenFrame.d{display:none}.zenFrame.m{display:block}}
+.zenEye{position:absolute;left:var(--fx);top:var(--fy);width:var(--ew);height:auto;transform:translate(-50%,-50%);display:block;pointer-events:none;user-select:none;-webkit-user-select:none;animation:none;transition:none;filter:none}

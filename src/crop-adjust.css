@@ -1,0 +1,12 @@
+/* MP3 picture framing (CropAdjust). Retro pink; the frame is fixed, the picture moves. */
+.photoPreview .previewActions .adjustTitle{color:#fff;font:13px monospace;letter-spacing:.04em;padding-left:4px}
+.cropStage{position:relative;width:100%;height:100%;display:grid;place-items:center;align-content:center;overflow:hidden;background:repeating-conic-gradient(#fbe3ef 0 25%,#fff0f7 0 50%) 0 0/22px 22px;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.cropStage[data-movable]{cursor:grab}.cropStage[data-drag]{cursor:grabbing}
+.cropStage .cropProbe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cropFrame{position:relative;flex:none;margin-bottom:34px}
+.cropFrame img{position:absolute;display:block;max-width:none;max-height:none;min-width:0;min-height:0;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+.cropFrame .cropGhost{opacity:.3;filter:saturate(.6)}
+.cropWindow{position:absolute;inset:0;overflow:hidden;background:#212128;border-radius:2px;box-shadow:0 0 0 3px #ea83b9,0 0 0 5px #fff,0 6px 18px #8a3f6a55}
+.cropHint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;padding:3px 10px;background:#ea83b9;color:#fff;border:1px solid #fff8;font:12px monospace;white-space:nowrap;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.cropStage[data-movable]:not([data-drag]) .cropWindow{animation:cropNudge 1.6s ease-out 1}}
+@keyframes cropNudge{0%{box-shadow:0 0 0 3px #ea83b9,0 0 0 5px #fff,0 0 0 #ea83b900}60%{box-shadow:0 0 0 3px #ea83b9,0 0 0 5px #fff,0 0 16px 4px #ea83b977}100%{box-shadow:0 0 0 3px #ea83b9,0 0 0 5px #fff,0 6px 18px #8a3f6a55}}

@@ -1,0 +1,2 @@
+# Cloudflare Pages parses _headers line by line; keep LF so no "" ends up in a header value.
+public/_headers text eol=lf

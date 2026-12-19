@@ -1,0 +1,56 @@
+.colorStudio .paintModes,.colorStudio .schemeList{display:flex;gap:4px;margin-bottom:9px}
+.colorStudio .paintModes button,.colorStudio .schemeList button{flex:1}
+.colorStudio .schemeList span{display:block;height:14px;border:1px solid #975779;box-shadow:inset 0 1px #fff8;margin-bottom:3px}
+.colorStudio label{display:flex;align-items:center;gap:8px;margin:7px 0}
+.colorStudio select,.colorStudio input{background:#fff5fa;border:1px inset #ac7392;color:#62334e;font:inherit;padding:3px}
+.colorStudio input{width:54px;height:28px;cursor:pointer}
+[data-painted]{--paper:color-mix(in srgb,var(--part-shell) 12%,#faf8f9);--ink:color-mix(in srgb,var(--part-shell) 40%,#786d76);--glow:color-mix(in srgb,var(--part-shell) 64%,#703e74)}
+.handset[data-painted] :is(.frame,.keys,.hingeBar,.coverSide svg),.studioPlayer[data-painted] .scrollRing{filter:none}
+[data-painted] .shellPigment,.pocket.studioPlayer[data-painted]:before{filter:url(#paint-shell)}
+[data-painted] .hingePigment{filter:url(#paint-hinge)}
+[data-painted] .panelPigment{filter:url(#paint-panel)}
+.handset[data-painted] .keys{background:var(--part-shell);border-color:color-mix(in srgb,var(--part-shell) 65%,#352d37);isolation:isolate}
+.handset[data-painted] .keys:before{content:'';display:block;position:absolute;inset:0;z-index:-1;background:url('./media/paint-shell.webp') center/100% 100%;border-radius:inherit;filter:url(#paint-shell);pointer-events:none}
+.handset[data-painted] .keybed,.handset[data-painted] .navdeck{background:linear-gradient(115deg,color-mix(in srgb,var(--part-plate),white 16%),var(--part-plate) 38%,color-mix(in srgb,var(--part-plate),black 26%));border-color:color-mix(in srgb,var(--part-plate),black 30%)}
+.handset[data-painted] .dialkeys{background:color-mix(in srgb,var(--part-plate),black 46%);border-color:var(--part-plate)}
+.handset[data-painted] .keybed :is(.sidepair,.dialkeys) button{position:relative;isolation:isolate;background:var(--part-caps);color:var(--text-caps);border-color:color-mix(in srgb,var(--part-caps),black 30%);text-shadow:0 1px 1px #77657355}
+.handset[data-painted] .keybed :is(.sidepair,.dialkeys) button:before{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(155deg,#fff8,transparent 22%),linear-gradient(175deg,color-mix(in srgb,var(--part-caps),white 19%),var(--part-caps) 54%,color-mix(in srgb,var(--part-caps),black 32%));box-shadow:inset 0 1px 1px #fff9,inset 0 -1px #372c3344}
+.handset[data-painted] .hingeBar{background:linear-gradient(#303038,var(--part-hinge) 14%,white 27%,var(--part-hinge) 48%,color-mix(in srgb,var(--part-hinge),black 30%) 77%,#ddd 98%);border-color:#73707a}
+.handset[data-painted] .hingeBar i{background:linear-gradient(#5e626b,#e2e6e8 20%,#fff 30%,#a8a9b1 60%,#63626c 82%,#bec2ca);border-color:#606269}
+.handset[data-painted] .navring,.studioPlayer[data-painted] .scrollRing{isolation:isolate;background:var(--part-dial)}
+.handset[data-painted] .navring:before,.studioPlayer[data-painted] .scrollRing:before{content:'';position:absolute;inset:0;border-radius:50%;z-index:-1;pointer-events:none;background:url('./media/wheel.webp') center/100% 100%;filter:url(#paint-dial)}
+.studioPlayer[data-painted] .scrollRing:before{background-image:url('./shuttle.webp')}
+.handset[data-painted] .keybed .arc,.studioPlayer[data-painted] .scrollRing button{color:var(--text-dial);text-shadow:0 1px #8886}
+.handset[data-painted] .navring .centerKey,.studioPlayer[data-painted] .scrollRing .hub{background:conic-gradient(from 12deg,color-mix(in srgb,var(--part-hub),white 43%),var(--part-hub),color-mix(in srgb,var(--part-hub),black 35%),var(--part-hub),color-mix(in srgb,var(--part-hub),white 43%));color:var(--text-hub);box-shadow:inset 0 1px 1px #fffe,inset 0 -1px 2px #16121aab,0 0 0 1px #57545c}
+.studioPlayer[data-painted] .scrollRing:after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from -30deg,#fff,var(--part-rim) 13%,#36353b 28%,var(--part-rim) 45%,white 64%,var(--part-rim) 78%,#45434b 94%,white);mask:radial-gradient(ellipse,transparent 67.8%,black 68.2%)}
+.studioPlayer[data-painted] .glass{background:var(--part-bezel);box-shadow:0 0 0 1.2cqw var(--part-bezel),0 0 0 1.5cqw #68616a,inset 1px 2px 3px #211c25}
+.studioPlayer[data-painted] .playerStatus,.handset[data-painted] .lcd{background-color:var(--paper)}
+.studioPlayer[data-painted]{background:var(--part-shell)!important}
+.studioPlayer[data-silver]:after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(108deg,transparent 12%,#fff5 21%,#fff1 27%,transparent 33%,#28334d22 64%,transparent 77%)}
+
+.handset[data-painted] .frame .lcdSocket{stroke:color-mix(in srgb,var(--part-panel),white 35%)}
+.handset[data-painted] .frame rect[x="530"]{stroke:color-mix(in srgb,var(--part-panel),white 32%)}
+
+.handset[data-painted],.studioPlayer[data-painted]{--paper:color-mix(in srgb,var(--part-shell) 12%,#faf8f9);--glow:color-mix(in srgb,var(--part-shell) 60%,#705567)}
+
+.paintSurface,.mirrorSurface,[data-painted] .stockSurface{display:none}
+[data-painted] .paintSurface,[data-silver] .coverSide .mirrorSurface,[data-silver-panel] .insideSide .mirrorSurface{display:inline}
+[data-silver] .coverSide .paintSurface,[data-silver-panel] .insideSide .paintSurface{display:none}
+.handset[data-silver] .keys:before{background-image:url('./media/mirror-shell.webp');filter:none}
+.colorStudio .schemeHint{margin:4px 0 9px;font-size:12px}
+.decoDrawer .colorStudio .schemeGroup{margin:6px 0;padding:5px;border:1px solid #d59ab7}
+.colorStudio .schemeGroup legend{padding:0 4px}
+.colorStudio .schemeList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+
+/* The lower chassis owns a single bevel; use only the interior finish of the material sample. */
+.handset[data-painted] .keys:before{background-size:119% 120%;background-position:center;border-radius:inherit}
+.handset[data-painted] .keys{box-shadow:inset 1px 1px 2px #fff9,inset -2px -3px 2px #25273188,0 4px 7px #25233334}
+
+.handset[data-painted] .coverSide rect[x="75"]{fill:var(--part-shell);stroke:color-mix(in srgb,var(--part-shell),black 32%)}
+.handset[data-painted] .coverSide rect[x="78"]{stroke:#524751}
+.handset[data-painted] .coverSide path[d^="M106 398"]{stroke:color-mix(in srgb,var(--part-shell),black 52%)}
+.pocket.studioPlayer[data-painted]{background:var(--part-shell)!important;box-shadow:1px 2px 1px #393840,2px 6px 12px #47283b40}
+.handset[data-painted] .navring{border-color:color-mix(in srgb,var(--part-dial),#222 40%);box-shadow:inset 0 1px #fffc,0 2px 2px #27252b88}
+.handset[data-painted] .keybed,.handset[data-painted] .keybed :is(.sidepair,.dialkeys) button{box-shadow:inset 0 1px 1px #fff9,0 1px 2px #24232980}
+.handset[data-painted] .hingeBar{box-shadow:inset 0 1px #fffc,0 1px 1px #38333999}
+

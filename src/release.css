@@ -1,0 +1,146 @@
+main:not(.dress){padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(44px,env(safe-area-inset-bottom));display:grid;align-content:center}
+main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(212px,calc((100dvh - 36px - var(--lace)) / (2 * var(--base-half) + .073))),360px);width:calc(var(--reference-width) * var(--width-factor))}
+main:not(.dress) .handset.closed{width:calc(min(74vw,calc((100dvh - 40px - var(--lace)) / var(--base-half)),390px) * var(--width-factor));height:auto;transform:none}
+/* Keep the folded lid over the fixed lower chassis, including the hinge pivot offset. */
+main:not(.dress) .handset.closed .rotor{position:absolute;bottom:calc(100% + var(--hinge-depth))}
+main:not(.dress) .handset.closed .hingeBar{height:0}
+main:not(.dress) .handset.closed .clickHint{top:100%}
+main:not(.dress) .pocket.studioPlayer{width:min(92vw,max(248px,calc((100dvh - 32px - var(--lace)) / 1.84)),520px);margin:auto}
+main:not(.dress) :is(.handset,.studioPlayer):has(.tether){left:0;max-width:none}
+main .handset .lcd .grid button{font-size:clamp(11px,7cqw,16px);overflow-wrap:anywhere}
+main.dress{overflow:auto}
+@media(max-width:650px){main.dress{justify-content:flex-start}main.dress .handset{width:clamp(155px,13dvh,210px)}main.dress .studioPlayer{width:clamp(168px,23dvh,240px)}main.dress .decoDrawer{max-height:none;flex-shrink:0}.drawerBody{max-height:46dvh;overflow:auto}}
+.photoPreview:open{width:min(97vw,1480px);height:94dvh;max-height:calc(100dvh - 12px);margin:auto;background:#fff0f7;border:3px ridge #efa9cf;color:#63324f}
+.photoPreview .previewActions{display:flex;align-items:center;flex-wrap:wrap;background:#ea83b9;padding:4px;gap:4px}
+.photoPreview .previewActions button:last-child{margin-left:auto}
+.snapshotTrigger{position:fixed;bottom:max(4px,env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right));z-index:3;padding:3px 2px;color:#733c62;background:#fff0f7;border:2px outset #e6a7ca;font-size:12px;display:flex;align-items:center;gap:3px;line-height:0}
+.snapshotTrigger .snapIcon,.snapshotTrigger .snapWord{display:block;flex:none}
+.snapshotTrigger::before{content:"";position:absolute;inset:-13px 0}   /* invisible extra touch area: the label is about 22 px tall, 13 px above and below its padding box = about 44 px (the label itself stays small) */
+@media(max-width:340px){.snapshotTrigger .snapIcon{display:none}.snapshotTrigger .snapWord{width:57px;height:10.5px}}   /* the very smallest phones (320 px wide): the open handset leaves ~70 px beside it, so the label drops the camera and keeps the pixel word at 1.5 cells */
+.photoWell .emptyPlayer{align-self:center;text-align:center;font-size:13px}.emptyPlayer button{display:block;margin:8px auto;padding:6px 12px}
+.world.paper{background:#fff!important}.themeChoices i{background-color:white}
+.orbit{position:absolute;inset:0;pointer-events:none;overflow:hidden;perspective:calc(var(--w,300px) * 1.7)}
+.orbitSlot{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);transform-origin:center;transition:transform 210ms cubic-bezier(.3,.75,.25,1),opacity 150ms linear;pointer-events:none;backface-visibility:hidden}
+.orbitSlot:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 210ms;background:linear-gradient(90deg,#0000004d,#0000001a)}
+.orbit[data-state=browse] .orbitSlot[data-fold=b]:not(.active):after{opacity:1}
+.orbitSlot img,.orbitSlot svg{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.orbitSlot .orbitPhoto{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}   /* the row is the leaf, never the image's intrinsic height (tall photos used to spill out of their leaf) */
+.orbit[data-state=browse] .orbitSlot.active .orbitPhoto{outline:7px solid var(--lcd-tab,#e699cf);outline-offset:-1px;box-shadow:0 0 14px 6px #fff8,0 0 20px var(--glow,#da72be)}
+@media(prefers-reduced-motion:reduce){.orbitSlot{transition:none}}
+
+dialog.snapshotDialog:open{position:fixed;inset:0;margin:auto;width:min(92vw,330px);height:max-content;max-height:90dvh;display:grid;gap:12px;padding:8px;background:#fff0f7;color:#713957;border:3px ridge #efa9cf;z-index:10}
+dialog.snapshotDialog button{position:static;width:auto;height:auto;font-size:inherit;border-radius:2px}
+main:has(.snapshotDialog) .snapshotTrigger{visibility:hidden}
+
+main:not(.dress) .handset.open .lcd .grid button{font-size:clamp(15px,7cqw,18px)}
+.photoPreview:open a,.snapshotDialog a{color:#713957;font-size:13px}
+
+@media(min-width:900px) and (min-height:650px){main:not(.dress) .handset:is(.open,.opening){--reference-width:min(38vw,calc((100dvh - 36px - var(--lace)) / (2 * var(--base-half) + .073)),360px)}}
+/* Round 2: phone LCD text matches MP3 low-res LCD look */
+.handset .lcd .grid .lcdName{display:block;width:100%;height:12px;min-width:0;image-rendering:pixelated;filter:blur(.25px);opacity:.92}
+.handset .lcd .status small{font:600 clamp(9px,3.8cqw,11px)/1 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums;filter:blur(.25px)}
+.playerStatus .lcdName{filter:blur(.25px)}
+/* MP3 photos fill the screen (cover, centre crop) */
+.studioPlayer .photoWell>:is(img,svg),.photoWell img{object-fit:cover!important}
+/* Black display background */
+.world.black{background:#000!important}
+.themeChoices button[data-theme=black] i{background-color:#000}
+/* Default gems: cover-side sticker layer rides on the lid, upright when closed */
+.handset .stickers.coverLayer{transform:rotateX(180deg) translateZ(1px);backface-visibility:hidden}
+.handset.open .stickers.coverLayer{visibility:hidden}
+.decoDrawer .lidToggle{display:block;width:100%;margin:0 0 5px}
+/* Phone silver: brighter, cleaner mirror finish (was reading as dark grey) */
+.handset[data-silver] .coverSide .mirrorSurface,.handset[data-silver-panel] .insideSide .mirrorSurface{filter:brightness(1.38) contrast(.92) saturate(.85)}
+.gemTray .fullPreview{display:grid;place-items:center;width:32px;height:32px}
+.gemTray .fullPreview .part{width:32px;height:32px;object-fit:contain}.gemTray .fullPreview{overflow:hidden}
+/* FX picker: Pixel size slider + busy hint, in the existing pink-window style */
+.photoPreview .pixelSize{display:flex;align-items:center;gap:6px;font-size:13px}.photoPreview .pixelSize input{width:min(34vw,160px);accent-color:#aa5887}
+.previewImage{position:relative}.fxBusy{position:absolute;right:8px;bottom:8px;background:#ea83b9;color:#fff;border:1px solid #fff8;padding:2px 8px;font:12px monospace}
+/* Devices clear the wallpaper's top ornament (lace/title bar): --lace is its approximate height (the wallpaper scales with the viewport),
+   devices start below it and shrink a little so their bottom edge stays on screen. Visual offset via relative top; no layout change. */
+main:not(.dress){--lace:max(3.4vw,5.2dvh)}
+@media(max-width:650px){main:not(.dress){--lace:max(7vw,6dvh)}}
+main:not(.dress) .handset.closed{top:max(0px,calc(var(--lace) - 36px))}
+main:not(.dress) .handset:is(.open,.opening){top:calc(var(--lace) - 12px)}
+main:not(.dress) .studioPlayer{top:calc(var(--lace) - 12px)}
+@media(max-width:899px){main:not(.dress) .handset:is(.open,.opening){top:clamp(8px,2dvh,20px)}}   /* tablet/phone widths: the open phone already fills the height, keep the small drop */
+
+/* Heisei Pop is a full-bleed photograph-like artwork: show it with object-fit:cover semantics (never stretched, never tiled => no seams). Landscape: centred, the whole composition on 16:9. Portrait: the left part (title, tiara, stars) via the cropped mobile art, anchored left. */
+.world.heisei-pop[class]{background-size:cover;background-repeat:no-repeat;background-position:center}
+/* Zen: full-bleed artwork, same cover rule (never stretched, never tiled). Anchored near the top (10%) so, when the window is cropped (ultra-wide or tablet portrait), the lotus (top-left) and the Guanyin glow (top-right) are kept and the lake is cropped instead. */
+.world.zen[class]{background-size:cover;background-repeat:no-repeat;background-position:center 10%}
+@media (orientation:portrait){.world.heisei-pop[class]{background-position:left center}}
+.akiSignature{border:0;background:none;padding:22px 8px 6px 6px;margin:-22px -8px -6px -6px;/* small signature, but an invisible touch area of at least 44 px (about 54x49): the padding is cancelled by the negative margin, so the visible logo keeps its place and the area stays on screen */text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;position:fixed;/* first child of <main>: any device is painted OVER it, so it can never cover a phone, MP3, charm or key */left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));z-index:auto;display:flex;align-items:center;gap:6px;pointer-events:auto;user-select:none;-webkit-user-select:none;color:#fff;font:500 11.5px/1 system-ui,"Segoe UI",sans-serif;letter-spacing:.02em;text-shadow:0 0 1px rgba(74,40,96,.95),0 0 2px rgba(74,40,96,.7),0 0 4px rgba(74,40,96,.35)}
+.akiSignature img{display:block;width:40px;/* ~21 px tall (logo is 360x189): about the height of the Pink Webcore status-bar text */height:auto;filter:drop-shadow(0 0 2px rgba(74,40,96,.38))}
+@media(max-width:760px){.akiSignature img{width:36px}/* narrow screens: stack the two parts so the signature is only ~66 px wide and stays in the free margin left of the device */.akiSignature{flex-direction:column;align-items:flex-start;gap:3px;left:max(6px,env(safe-area-inset-left))}}
+:is(.creditsDialog,.guideDialog){max-height:min(86dvh,640px);overflow:auto}
+:is(.creditsDialog,.guideDialog) .creditsBody{padding:6px 10px;font-size:13px;line-height:1.5;color:#60394f}
+:is(.creditsDialog,.guideDialog) .creditsBody h3{margin:12px 0 2px;font-size:13px;color:#8b3f68}
+:is(.creditsDialog,.guideDialog) .creditsBody h4{margin:8px 0 0;font-size:12.5px;color:#8b3f68;font-weight:600}
+:is(.creditsDialog,.guideDialog) .creditsBody p{margin:4px 0}:is(.creditsDialog,.guideDialog) .creditsName{text-align:center;font-size:15px}:is(.creditsDialog,.guideDialog) .creditsName small{font-size:11px;color:#8c6a7d}
+:is(.creditsDialog,.guideDialog) .creditsCredit{font-size:12px;padding:4px 6px;background:#fbe4ee;border:1px dotted #c98aab}
+:is(.creditsDialog,.guideDialog) .installBtn{margin-left:4px;padding:3px 10px;border:2px ridge #ecdaed;border-radius:10px;background:linear-gradient(145deg,#edd6e9,#b290b3,#edd3e2);color:#4a2860;font:600 12px/1.2 system-ui,sans-serif}:is(.creditsDialog,.guideDialog) .installNote{font-size:12px;color:#7a5870}
+:is(.creditsDialog,.guideDialog) a{color:#713957;word-break:break-all}
+:is(.creditsDialog,.guideDialog) pre{white-space:pre-wrap;font:10.5px/1.4 monospace;max-height:170px;overflow:auto;background:#fff;border:1px solid #d8b3c6;padding:6px;margin:6px 0 0}
+:is(.creditsDialog,.guideDialog) summary{cursor:pointer;font-size:12px}
+:is(.creditsDialog,.guideDialog) .creditsActions{display:flex;justify-content:flex-end;padding:4px 8px 6px}
+/* User Guide (the phone's ? key): same window family as Credits; lists, a language banner, and no scroll chaining into the page behind */
+.guideDialog{overscroll-behavior:contain}.guideDialog .creditsBody ul{margin:4px 0;padding-left:18px}.guideDialog .creditsBody li{margin:3px 0}.guideDialog .creditsBody .guideLang{margin:16px 0 6px;padding:4px 6px;text-align:center;font-size:14px;background:#fbe4ee;border:1px dotted #c98aab}.guideDialog .creditsBody section:first-of-type .guideLang{margin-top:12px}
+
+/* User Guide pixel typography (this window only): Fusion Pixel Font 12px (src/pixel-font.css, inlined, no network; SIL OFL 1.1). Whole-pixel sizes (12 / 24 px) so the dots stay crisp; no synthetic bold, so emphasis is colour plus a 1px dot offset. */
+dialog.guideDialog.guideDialog,dialog.guideDialog.guideDialog :is(h2,h3,h4,p,li,span,b,button){font-family:"B2K Pixel","Microsoft JhengHei","PingFang TC",monospace;font-synthesis:none;font-kerning:none;font-variant-ligatures:none;text-rendering:optimizeSpeed;-webkit-font-smoothing:none;font-smooth:never;letter-spacing:0}
+dialog.guideDialog.guideDialog :is(h2,h3,h4,b,button){font-weight:400}
+.guideDialog .winTitle span{font-size:12px;line-height:21px}
+.guideDialog .creditsBody{font-size:12px;line-height:20px}
+.guideDialog .creditsBody b{text-shadow:.5px 0 0 currentColor}
+.guideDialog .creditsBody :is(h3,h4){font-size:12px;line-height:20px}
+.guideDialog .creditsBody h3:not(.guideLang){font-size:12px;border-bottom:1px dotted #c98aab;padding-bottom:1px}
+.guideDialog .creditsBody .guideLang{font-size:12px;line-height:20px}
+.guideDialog .creditsBody .creditsName{font-size:12px;line-height:20px}.guideDialog .creditsBody .creditsName b{font-size:24px;line-height:28px}
+dialog.guideDialog.guideDialog .creditsActions button{font-size:12px;line-height:18px;min-width:56px}
+/* Drop-down highlight in the retro pink/violet palette. Only where the browser supports customisable selects (Chrome / Edge 135+, `appearance:base-select`); everywhere else
+   (Safari, Firefox, phones' native pickers) the system drop-down is used unchanged. Normal options keep the system colours; only the hovered / keyboard-highlighted option is recoloured. */
+@supports (appearance:base-select){
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select,:is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select::picker(select){appearance:base-select}
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select::picker(select){border:1px solid #ab849d;border-radius:0;padding:0;background:Canvas;color:CanvasText;box-shadow:2px 2px 0 #77395266}
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select option{background:Canvas;color:CanvasText;padding:3px 8px;border-radius:0;font-weight:400}
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select option:is(:hover,:focus-visible,:active){background:#B58AD4;color:#382044}
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select option::checkmark{display:none}
+ /* keep the native look of the closed control: a thin chevron, not the default solid triangle */
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select::picker-icon{content:'';display:block;width:12px;height:12px;background:currentColor;transition:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+ :is(.sheet.utility,.toolDialog,.photoPreview,.colorStudio) select:open::picker-icon{rotate:0deg}
+}
+
+/* Narrow screens (<= 650 px), only for what was already broken there:
+   1. A charm hangs OUTSIDE the left edge of its device. The device body is ALWAYS centred on the viewport and the charm never takes part in that: no translate, no offset, so adding, removing or switching a
+      charm cannot move the body (an earlier version centred "body + charm" and pushed every device ~29 px to the right). Room for the charm comes from (a) drawing it smaller (0.72; shape, proportions and animation
+      unchanged: every part is sized in % of the tether) and (b) only if that is still not enough, shrinking the body proportionally with equal margins on both sides:
+      width <= (100vw - 12px) / (1 + 2k), k = the charm's overhang as a share of the body width (measured per charm and device; Gyaru is the widest).
+   2. The fixed Aki logo signature must not be covered: devices keep a taller bottom band (the signature is 44 px tall + 8 px margin) and the signature gets a little smaller on very narrow screens.
+   3. The OPEN phone no longer overflows the screen: its width used to have a 212 px floor, which made it ~860 px tall and pushed the lower keys off every phone shorter than ~930 px. Its width now follows the
+      available height (floor 140 px); the number keys and all buttons are visible without scrolling down to 667 px high.
+   --inset-extra: extra room when the system draws the app edge-to-edge (env(safe-area-inset-*) larger than the page padding); 0 in an ordinary browser. */
+@media(max-width:650px){
+ main:not(.dress){--pad-t:max(8px,env(safe-area-inset-top,0px));--pad-b:max(58px,calc(env(safe-area-inset-bottom,0px) + 52px));--inset-extra:calc(var(--pad-t) - 8px + var(--pad-b) - 58px)}   /* the bottom band = system inset + the signature (44 px + 8 px margin) */
+ main:not(.dress) .handset:has(.tether){--k:.16}
+ main:not(.dress) .handset:has(.tether[data-kind=amethyst]){--k:.12}
+ main:not(.dress) .handset:has(.tether[data-kind=bear]){--k:.14}
+ main:not(.dress) .handset:has(.tether[data-kind=gyaru]){--k:.22}
+ main:not(.dress) .studioPlayer:has(.tether){--k:.18}
+ main:not(.dress) .studioPlayer:has(.tether[data-kind=star]),main:not(.dress) .studioPlayer:has(.tether[data-kind=bear]){--k:.17}
+ main:not(.dress) .studioPlayer:has(.tether[data-kind=gyaru]){--k:.22}
+ main:not(.dress) :is(.handset,.studioPlayer):has(.tether){max-width:calc((100vw - 12px) / (1 + 2 * var(--k)))}
+ main:not(.dress) .tether{width:calc(17% * .72)}
+ main:not(.dress){padding-bottom:var(--pad-b)}
+ main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(140px,calc((100dvh - 66px - clamp(8px,2dvh,20px) - var(--inset-extra)) / (2 * var(--base-half) + .073))),360px)}
+ main:not(.dress) .handset.closed{width:calc(min(74vw,calc((100dvh - 56px - var(--lace) - var(--inset-extra)) / var(--base-half)),390px) * var(--width-factor))}
+ main:not(.dress) .pocket.studioPlayer{width:min(92vw,max(248px,calc((100dvh - 38px - 2 * var(--lace) - var(--inset-extra)) / 1.84)),520px)}   /* bottom edge = centred box + the (lace - 12px) visual drop, so the budget counts the lace twice and keeps the bottom 56 px clear for the signature */
+}
+@media(max-width:380px){.akiSignature{left:max(4px,env(safe-area-inset-left));font-size:10px}.akiSignature img{width:34px}}
+/* "Wallpapers" is the longest of the four English tab names. The grid used min-content columns, so at 360-390 px the last tab was pushed past the drawer's right edge and clipped ("Wallpa"). Equal columns, and the type scales a little. */
+@media(max-width:650px){main.dress .decoDrawer .drawerTabs{grid-template-columns:repeat(4,minmax(0,1fr))}main.dress .decoDrawer .drawerTabs button{min-width:0;padding-inline:2px;font-size:clamp(9.5px,2.8vw,12.5px);letter-spacing:0;white-space:nowrap}}
+
+/* Customize with the phone CLOSED: the Gyaru charm is mounted on .handset (so it hangs in front of the lid, see deco-box.css). In the normal page a closed .handset is exactly as tall as the cover, but
+   inside Customize (main.dress) the closed .handset keeps the full open-phone height (about 3.575 x its width) and the cover sits at its BOTTOM, so the charm was anchored far above the screen and looked missing
+   until Save. Anchor it to the cover's top instead: the cover is 1.755 x the handset width tall and bottom-aligned (measured at 360-1920 px wide, +/-0.003). */
+main.dress .handset.closed>.phoneTether[data-kind=gyaru]{top:calc(100% - 175.5cqw)}

@@ -1,0 +1,51 @@
+@media(max-width:560px){.world.neo-digital-dream{background-position:18% center!important}.world.dreamcore-desktop{background-position:84% center!important}}
+.handset .keys{background:#b64277 url(./media/shell.webp) center/100% 100%;box-shadow:inset 1px 1px 2px #ffebf1,0 5px 10px #25132035}
+.handset .navring,.pocket .scrollRing{background:#b3a1a6 url(./media/wheel.webp) center/100% 100%;border:1px solid #756575;box-shadow:0 2px 2px #532139,inset 0 1px 1px white}
+.handset .navring .centerKey,.pocket .hub{background:transparent;color:#333645;border:0;box-shadow:none}
+.handset .keybed .sidepair button,.handset .dialkeys button,.handset .dialkeys span{background:#dfb4c9 url(./media/cap.webp) center/100% 100%;box-shadow:0 1px 2px #593344;border:1px solid #aa8191}.handset .navring button:active,.scrollRing button:active{transform:translateY(1.3px);box-shadow:inset 0 2px 4px #39314080}.pocket .scrollRing button:active{transform:translate(-50%,-46%);background:#27223428}
+.pocket:before{inset:1px;z-index:-1;opacity:1;background:url(./media/metal.webp) center/100% 100%;filter:hue-rotate(var(--shell-tone,0deg))}
+.pocket .scrollRing{isolation:isolate}.playerStatus{background:#cdced1}
+.handset .lcd{background:#e1dddd;isolation:isolate;color:#37323a}.handset .lcd:after,.photoWell:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,#bb31421c 0 1px,#369e5518 1px 2px,#4471c41c 2px 3px),linear-gradient(135deg,#ffffff21,transparent 42%);box-shadow:inset 1px 2px 3px #44314b3a;z-index:1}.photoWell{position:relative}
+.part{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.sticker .part{filter:drop-shadow(.7px 1.2px .7px #50213891)}.itemGrid .part{width:42px;height:39px;margin:auto}
+.decoDrawer{background:#eadbe4 url(./media/metal.webp) center/100% 100%;padding:10px;border-color:#af8a9c}.decoDrawer fieldset,.decoDrawer footer,.sizeControl{background:#f3ebf0;border-radius:7px}.decoDrawer h2{color:#462d3d}.sizeControl{display:flex;align-items:center;gap:6px;padding:2px 8px;font-size:12px}.sizeControl input{min-width:0;flex:1}
+@media(max-width:640px){main.dress{display:flex;flex-direction:column;justify-content:flex-start;gap:3px;padding:4px}.dress header{font-size:10px}.dress .handset{width:min(64vw,calc((100dvh - 252px)/2.79));margin:auto}.dress .pocket{width:min(60vw,39dvh)}.decoDrawer{width:min(98vw,440px);max-height:35dvh;overflow:auto;position:relative;margin:3px auto;padding:6px}.decoDrawer h2{display:none}.drawerTabs{grid-template-columns:repeat(4,1fr)}.drawerTabs span{display:inline;margin-right:3px}.decoDrawer .itemGrid{grid-template-columns:repeat(5,1fr)}.decoDrawer .itemGrid button,.decoDrawer footer button,.drawerTabs button{min-height:42px}.decoDrawer fieldset{margin:4px 0}.decoDrawer footer{display:flex;gap:5px}.decoDrawer footer button{flex:1}.decoDrawer p{margin:2px}}
+@media(max-width:640px){.decoDrawer footer{position:sticky;bottom:0;z-index:1;background:#ede3e9}.dress .handset{width:min(64vw,calc((100dvh - 300px)/2.79))}.decoDrawer{max-height:38dvh}} .world.neo-digital-dream~header{color:#322a35}.handset .keybed button,.dialkeys span{color:#362936}.pocket:before{border-radius:inherit}
+.handset .hingeBar{background:#c3528b url(./media/barrel.webp) center/100% 100%;border-color:#923c69}.hingeBar i{visibility:hidden}
+.world.neo-digital-dream,.world.dreamcore-desktop{background-size:cover;background-repeat:no-repeat}
+
+/* Keitai shell and recessed display */
+.world[class]{background:var(--wide) center / 100% 100% no-repeat}
+@media (orientation:portrait){.world[class]{background-image:var(--tall)}}
+.handset{--half:1.56;width:min(76vw,calc((100dvh - 66px)/3.12),292px);--paper:#f5ecef;--ink:#ad889b;--glow:#c17da1}
+.handset[data-tint="-135"]{--paper:#edf4f5;--ink:#869da7;--glow:#709aaf}
+.handset[data-tint="-60"]{--paper:#f1edf6;--ink:#978aa4;--glow:#a58eb8}
+.handset[data-tint="45"]{--paper:#fbf1e3;--ink:#a39080;--glow:#cc987b}
+.handset .keys{aspect-ratio:1/1.47;border-radius:4% 4% 13% 13% / 3% 3% 8% 8%}
+.handset .rotor{transform-origin:50% calc(100% + 4cqw)}
+.handset .hingeBar{height:8cqw;padding-inline:3%;width:95%;align-items:stretch}
+.handset .hingeBar i{visibility:visible;width:12%;border-radius:2px}
+.handset .lcd{background-color:var(--paper);box-shadow:inset 1px 3px 5px #30243266,inset 0 0 0 1px var(--ink)}
+.handset .lcd:after{opacity:.39}
+.handset .grid{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+.handset .lcd .icon.selected{filter:drop-shadow(1px 1px var(--glow)) drop-shadow(-1px -1px var(--glow))}
+.handset .status{border-color:var(--ink);color:#6e4a67}
+.functionMenu{padding:3% 7%;display:grid;flex:1;min-height:0}
+.functionMenu button{text-align:left;background:none;border:0;border-bottom:1px dotted var(--ink);font-size:clamp(10px,7cqw,15px)}
+.functionMenu button[aria-pressed=true]{background:var(--paper);box-shadow:inset 3px 0 var(--glow);padding-left:12%}
+.handset .keybed{inset:8% 8% 11%;grid-template-rows:44% 1fr;gap:5%;background:linear-gradient(110deg,#d8aabb,#f4d6e2 34%,#ac7f93);padding:3%}
+.handset .navdeck{grid-template-columns:1fr 1.65fr 1fr}
+.handset .dialkeys{padding:3px;gap:3px;background:#926a80;border-top:2px ridge #f7d4e4}
+.handset .dialkeys button,.handset .dialkeys span{border-radius:22% 22% 14% 14%;box-shadow:inset 0 1px 1px #fff9,0 1px 1px #513043}
+.handset .navring .arc:active{background:#46314030;box-shadow:inset 0 2px 3px #573a4e88}
+.handset .sidepair button[aria-label="Menu"]{font:600 clamp(8px,4.3cqw,11px) monospace}
+main>header,.handset .clickHint{color:#6e4a67;font-family:monospace;letter-spacing:.13em}
+main>header{font-size:11px}
+@media(max-width:640px){main.dress .handset{width:min(64vw,calc((100dvh - 300px)/3.12))}}
+
+.handset.closed .clickHint{top:calc(100% + 10cqw);z-index:4}
+.handset .keybed button{touch-action:manipulation}
+.handset .keybed button:active{filter:brightness(.86);translate:0 1px}
+.photoWell img,.photoWell svg{object-fit:contain}
+.photoWell:after{background:none;box-shadow:inset 0 1px 2px #30283318}
+.handset .lcd:after{opacity:.16}
+.handset .hingeBar i{visibility:inherit}

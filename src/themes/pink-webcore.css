@@ -1,0 +1,140 @@
+/* Pink Webcore — a pink retro browser window rebuilt from slices of the approved artwork (art-masters/pink-webcore/).
+   One scale unit --u = one source pixel: 1px on a wide screen, shrinking in step on narrow ones. Every slice keeps its aspect ratio,
+   only the plain middle strips stretch, so the window is never distorted. cqw is used (not vw) so the same rules work inside the memorial-photo export. */
+.world.pink-webcore[class]{background:#fde2ee;container-type:size}
+.pw{--u:min(calc(100cqw / 1200),calc(100cqh / 1400),.8px);position:absolute;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box}   /* fullscreen / edge-to-edge: the title bar and the status bar stay clear of a camera cut-out and the gesture area (all 0 in an ordinary browser) */
+.pw b,.pw i{display:block}
+.pwStatus{flex:none;display:flex}
+.pwTop{flex:none;display:flex;flex-direction:column}
+.pwRow{flex:none;display:flex;position:relative}
+.pwRow.a{height:calc(var(--u) * 66)}.pwRow.b{height:calc(var(--u) * 123)}.pwRow.c{height:calc(var(--u) * 77)}   /* 66 + 123 + 77 = the 266px chrome */
+.pwStatus{height:calc(var(--u) * 62)}
+.pwRow b:nth-child(2),.pwStatus b:nth-child(2),.pwBar b:nth-child(2){flex:1}
+.pwRow b,.pwStatus b,.pwBar b,.pwEdge{background-size:100% 100%;background-repeat:no-repeat}
+.pwRow b:nth-child(1){width:calc(var(--u) * 985);background-image:url(./pink-webcore/top-left.webp)}
+.pwRow b:nth-child(2){background-image:url(./pink-webcore/top-mid.webp)}
+.pwRow b:nth-child(3){width:calc(var(--u) * 208);background-image:url(./pink-webcore/top-right.webp)}
+/* every band shows its own slice of the same three pictures */
+.pwRow b{background-size:100% calc(var(--u) * 266)}
+.pwRow.a b{background-position:0 0}.pwRow.b b{background-position:0 calc(var(--u) * -66)}.pwRow.c b{background-position:0 calc(var(--u) * -189)}
+.pwBody{flex:1;min-height:0;display:flex}
+.pwEdge{flex:none;width:calc(var(--u) * 12);background-image:url(./pink-webcore/edge-left.webp)}
+.pwPage{flex:1;position:relative;background-color:#fde2ee;
+ background-image:linear-gradient(to right,rgba(255,241,248,.95) 0 calc(var(--u) * 2),transparent 0),linear-gradient(to bottom,rgba(255,241,248,.95) 0 calc(var(--u) * 2),transparent 0);
+ background-size:calc(var(--u) * 52.1) 100%,100% calc(var(--u) * 50);background-position:calc(var(--u) * -1.4) 0,0 calc(var(--u) * 6)}
+/* Eye mode (hidden mail clicked). The mail envelope becomes ONE main eye first; then, 0.3 s later, single eyes surface one by one on a dark wall that covers only the page area under the address bar, BEHIND the device.
+   Every eye is three stacked layers (art-masters/pink-webcore/build-eyes.py): sclera (also the mask), iris + pupil (the only layer that moves, following the mouse; see HiddenMail in Themes.tsx) and a lid-shadow overlay.
+   The wall lives next to .world (never inside it), so it can never enter a memorial photo. It is hidden wherever the mail window is hidden. */
+.pwEyeWall{position:fixed;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.pwEyeWall::before{content:"";position:absolute;inset:0;background:#040405;animation:pwWallIn 1s ease-out .2s both}
+.pwEye{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:420 / 260;translate:-50% -50%;rotate:var(--r,0deg);transform:scaleX(var(--f,1));opacity:var(--o,1);
+ animation:pwEyePop var(--dur,.42s) ease-out var(--del,0s) both}
+.pwEye i{position:absolute;inset:0;display:block;background:center / 100% 100% no-repeat}
+.pwEyeMask{-webkit-mask:center / 100% 100% no-repeat;mask:center / 100% 100% no-repeat}
+.pwIris{transition:transform .16s ease-out;will-change:transform}
+body[data-pw-gaze=relax] .pwIris{transition:transform 1.6s ease-in-out}
+@keyframes pwWallIn{from{opacity:0}}
+@keyframes pwEyePop{from{opacity:0;scale:.94}}
+@keyframes pwMainEyeIn{from{opacity:0;scale:1 .35}}
+.pwPreload{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.pwEye.v0 .pwEyeBase{background-image:url(./pink-webcore/eye-0-sclera.webp)}.pwEye.v0 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-0-sclera.webp);mask-image:url(./pink-webcore/eye-0-sclera.webp)}.pwEye.v0 .pwIris{background-image:url(./pink-webcore/eye-0-iris.webp)}.pwEye.v0 .pwLid{background-image:url(./pink-webcore/eye-0-lid.webp)}
+.pwEye.v1 .pwEyeBase{background-image:url(./pink-webcore/eye-1-sclera.webp)}.pwEye.v1 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-1-sclera.webp);mask-image:url(./pink-webcore/eye-1-sclera.webp)}.pwEye.v1 .pwIris{background-image:url(./pink-webcore/eye-1-iris.webp)}.pwEye.v1 .pwLid{background-image:url(./pink-webcore/eye-1-lid.webp)}
+.pwEye.v2 .pwEyeBase{background-image:url(./pink-webcore/eye-2-sclera.webp)}.pwEye.v2 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-2-sclera.webp);mask-image:url(./pink-webcore/eye-2-sclera.webp)}.pwEye.v2 .pwIris{background-image:url(./pink-webcore/eye-2-iris.webp)}.pwEye.v2 .pwLid{background-image:url(./pink-webcore/eye-2-lid.webp)}
+.pwEye.v3 .pwEyeBase{background-image:url(./pink-webcore/eye-3-sclera.webp)}.pwEye.v3 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-3-sclera.webp);mask-image:url(./pink-webcore/eye-3-sclera.webp)}.pwEye.v3 .pwIris{background-image:url(./pink-webcore/eye-3-iris.webp)}.pwEye.v3 .pwLid{background-image:url(./pink-webcore/eye-3-lid.webp)}
+.pwEye.v4 .pwEyeBase{background-image:url(./pink-webcore/eye-4-sclera.webp)}.pwEye.v4 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-4-sclera.webp);mask-image:url(./pink-webcore/eye-4-sclera.webp)}.pwEye.v4 .pwIris{background-image:url(./pink-webcore/eye-4-iris.webp)}.pwEye.v4 .pwLid{background-image:url(./pink-webcore/eye-4-lid.webp)}
+.pwEye.v5 .pwEyeBase{background-image:url(./pink-webcore/eye-5-sclera.webp)}.pwEye.v5 .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-5-sclera.webp);mask-image:url(./pink-webcore/eye-5-sclera.webp)}.pwEye.v5 .pwIris{background-image:url(./pink-webcore/eye-5-iris.webp)}.pwEye.v5 .pwLid{background-image:url(./pink-webcore/eye-5-lid.webp)}
+.pwEye.vmain .pwEyeBase{background-image:url(./pink-webcore/eye-main-sclera.webp)}.pwEye.vmain .pwEyeMask{-webkit-mask-image:url(./pink-webcore/eye-main-sclera.webp);mask-image:url(./pink-webcore/eye-main-sclera.webp)}.pwEye.vmain .pwIris{background-image:url(./pink-webcore/eye-main-iris.webp)}.pwEye.vmain .pwLid{background-image:url(./pink-webcore/eye-main-lid.webp)}
+@media (prefers-reduced-motion:reduce){.pwEyeWall::before,.pwEye,.pwMailItem .pwEye{animation:none}.pwIris{transition:none}}
+.pwHearts{position:absolute;left:calc(var(--u) * 22);top:calc(var(--u) * 20);width:calc(var(--u) * 132);height:calc(var(--u) * 44);background:url(./pink-webcore/hearts.webp) 0 0/100% 100% no-repeat}
+.pw b.pwBar{flex:none;width:calc(var(--u) * 52);display:flex;flex-direction:column}
+.pwBar b:nth-child(1){height:calc(var(--u) * 234);background-image:url(./pink-webcore/sb-top.webp)}
+.pwBar b:nth-child(2){background-image:url(./pink-webcore/sb-mid.webp)}
+.pwBar b:nth-child(3){height:calc(var(--u) * 64);background-image:url(./pink-webcore/sb-bot.webp)}
+.pwStatus b:nth-child(1){width:calc(var(--u) * 140);background-image:url(./pink-webcore/status-left.webp)}
+.pwStatus b:nth-child(2){background-image:url(./pink-webcore/status-mid.webp)}
+.pwStatus b:nth-child(3){width:calc(var(--u) * 373);background-image:url(./pink-webcore/status-right.webp)}
+
+/* The "New Mail!" window: real HTML, so the envelope can be clicked. It follows the frame's scale, so on a phone it shrinks to the free strip beside the handset
+   (never over the keys, Snapshot or the signature); the envelope button itself keeps a 44px touch target. */
+.pwMail{--u:var(--pwu);--m:var(--u);position:fixed;z-index:1;right:calc(var(--u) * 52 + 8px + env(safe-area-inset-right,0px));bottom:calc(var(--pwb) + 3px);width:calc(var(--m) * 250);
+ box-sizing:border-box;border:calc(var(--m) * 3) solid #a64e7b;border-radius:calc(var(--m) * 7);background:#fde0ee;box-shadow:inset 0 0 0 calc(var(--m) * 2) #fff3f9,0 calc(var(--m) * 2) calc(var(--m) * 6) rgba(130,50,90,.28);overflow:hidden;
+ font-family:Tahoma,"Trebuchet MS",Verdana,"Microsoft JhengHei",sans-serif}
+/* Portrait phones/tablets: the same bottom-right place as on desktop (the window keeps the size it had there; only tablets are capped at .4px per unit). */
+@media (max-width:899px) and (orientation:portrait){.pwMail{--m:min(var(--u),.4px)}}
+.pwMailTitle{height:max(14px,calc(var(--m) * 40));display:flex;align-items:center;gap:calc(var(--m) * 10);padding:0 calc(var(--m) * 8) 0 calc(var(--m) * 8);background:linear-gradient(#e29bb9,#d98aa9 30%,#d37fa0);border-bottom:calc(var(--m) * 2) solid #b25a86;color:#fff;font-weight:700;font-size:max(8px,calc(var(--m) * 23));line-height:1;text-shadow:0 calc(var(--m) * 1) 0 rgba(120,40,80,.45)}
+.pwMailTitle span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}
+.pwMailIcon{flex:none;width:calc(var(--m) * 45 * .78);height:calc(var(--m) * 34 * .78);background:url(./pink-webcore/mail-title-icon.webp) 0 0/100% 100% no-repeat}
+.pwClose{flex:none;position:relative;width:calc(var(--m) * 32);height:calc(var(--m) * 28);padding:0;border:calc(var(--m) * 2) solid;border-color:#fff #a64e7b #a64e7b #fff;background:#fde2ee;cursor:pointer}
+.pwClose::before{content:"";position:absolute;inset:-9px -6px}   /* larger invisible hit area on touch screens */
+.pwClose i{position:absolute;inset:0;margin:auto;width:calc(var(--m) * 14);height:calc(var(--m) * 14);background:linear-gradient(45deg,transparent 42%,#5b2a47 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#5b2a47 42% 58%,transparent 58%)}
+.pwMailBody{height:max(46px,calc(var(--m) * 108));display:flex;align-items:center;justify-content:center}
+.pwMailItem{width:max(44px,calc(var(--m) * 150));height:max(44px,calc(var(--m) * 96));padding:0;border:0;background:transparent center / contain no-repeat;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pwMailItem.mail{background-image:url(./pink-webcore/mail-envelope.webp);background-size:calc(var(--m) * 110) auto}
+.pwMailItem{position:relative;overflow:visible}
+.pwMailItem .pwEye{left:50%;top:50%;width:max(44px,calc(var(--m) * 200));--o:1;animation:pwMainEyeIn .4s ease-out both}
+.pwMailItem:focus-visible,.pwClose:focus-visible{outline:2px dotted #5b2a47;outline-offset:2px}
+/* Very small portrait screens (e.g. 320x568, large viewport <= 640 px high): the open handset fills the whole height, so there is no spot that does not cover its keys; the window is simply not shown there. */
+body[data-pw-nomail] .pwMail{display:none}body[data-pw-nomail] .pwEyeWall{display:none}   /* set by useCompact in Themes.tsx from the large-viewport height, so a sliding address bar cannot toggle it */
+/* While the Customize drawer, Library or Import panel is open the notification steps aside (it would otherwise float over those panels). */
+body:has(main.dress,main.library,main.import) .pwMail{display:none}
+body:has(main.dress,main.library,main.import) .pwEyeWall{display:none}
+
+/* ---- Layout: the devices live INSIDE the page area (between the browser chrome and the status bar), never over them. -----------------------------------
+   Only while Pink Webcore is the wallpaper. --pwu is the frame scale (same formula as .pw), --pwt the chrome height, --pwh the free page height.
+   <main> is shrunk to that page area (its grid already centres the device), and the device-width formulas of release.css are repeated with --pwh in place of 100dvh. */
+body:has(.world.pink-webcore){--pwu:min(calc(100vw / 1200),calc(100dvh / 1400),.8px);--pwt:calc(266 * var(--pwu) + env(safe-area-inset-top,0px));--pwb:calc(62 * var(--pwu) + env(safe-area-inset-bottom,0px));--pwh:calc(100dvh - var(--pwt) - var(--pwb))}
+body:has(.world.pink-webcore) main:not(.dress){--lace:0px;--inset-extra:0px;min-height:0;height:var(--pwh);margin:0 calc(52 * var(--pwu) + env(safe-area-inset-right,0px)) 0 calc(12 * var(--pwu) + env(safe-area-inset-left,0px));position:relative;top:var(--pwt);padding:6px 8px}   /* inline margins = the window's left edge and scrollbar, so the page area is what the devices centre in; shifted down with top (not margin-top) so the document itself never becomes taller than the screen */
+body:has(.world.pink-webcore) main:not(.dress) :is(.handset.closed,.handset.open,.handset.opening,.studioPlayer){top:0}
+body:has(.world.pink-webcore) main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(120px,calc((var(--pwh) - 36px) / (2 * var(--base-half) + .073))),360px)}
+body:has(.world.pink-webcore) main:not(.dress) .handset.closed{width:calc(min(74vw,calc((var(--pwh) - 40px) / var(--base-half)),390px) * var(--width-factor))}
+body:has(.world.pink-webcore) main:not(.dress) .pocket.studioPlayer{width:min(92vw,max(150px,calc((var(--pwh) - 32px) / 1.84)),520px)}
+@media(min-width:900px) and (min-height:650px){body:has(.world.pink-webcore) main:not(.dress) .handset:is(.open,.opening){--reference-width:min(38vw,calc((var(--pwh) - 36px) / (2 * var(--base-half) + .073)),360px)}}
+/* Narrow screens keep a 66px band at the bottom of the page area: the signature (left), the notification window (centre) and Snapshot (right) all sit in it, so none covers a device. */
+@media(max-width:899px) and (orientation:portrait){
+ body:has(.world.pink-webcore) main:not(.dress){padding-bottom:66px}
+ body:has(.world.pink-webcore) main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(120px,calc((var(--pwh) - 92px) / (2 * var(--base-half) + .073))),360px)}
+ body:has(.world.pink-webcore) main:not(.dress) .handset.closed{width:calc(min(74vw,calc((var(--pwh) - 78px) / var(--base-half)),390px) * var(--width-factor))}
+ body:has(.world.pink-webcore) main:not(.dress) .pocket.studioPlayer{width:min(92vw,max(150px,calc((var(--pwh) - 78px) / 1.84)),520px)}
+}
+/* The signature and the Snapshot button move up out of the status bar, into the page area's bottom corners (right: clear of the scrollbar). */
+body:has(.world.pink-webcore) .akiSignature{bottom:calc(var(--pwb) + 6px);left:calc(var(--pwu) * 12 + 8px + env(safe-area-inset-left,0px))}
+/* Pink Webcore only: Snapshot sits at the top right of the page area, just under the Go button and left of the scrollbar - on desktop, landscape AND portrait phones alike. Other wallpapers keep the global bottom-right position from release.css. */
+body:has(.world.pink-webcore) .snapshotTrigger{top:calc(var(--pwt) + 8px);bottom:auto;right:calc(var(--pwu) * 52 + 8px + env(safe-area-inset-right,0px))}
+/* Fallback spot (data-pw-snap, set by useSnapshotSpot in Themes.tsx only where the top-right label would touch the phone / MP3): the bottom spare spot, left of New Mail! when it is shown, same bottom line as the mail. */
+body:has(.world.pink-webcore){--pwmw:calc(250 * var(--pwu))}
+@media(max-width:899px) and (orientation:portrait){body:has(.world.pink-webcore){--pwmw:calc(250 * min(var(--pwu),.4px))}}
+body[data-pw-snap]:has(.world.pink-webcore) .snapshotTrigger{top:auto;bottom:calc(var(--pwb) + 3px)}
+body[data-pw-snap=bottom-mail]:has(.world.pink-webcore) .snapshotTrigger{right:calc(var(--pwu) * 52 + 8px + env(safe-area-inset-right,0px) + var(--pwmw) + 8px)}
+/* The slices meet at fractional pixel positions when scaled; letting the stretchable middle pieces overlap their neighbours by 1px hides the hairline seam. */
+.pwRow b:nth-child(2),.pwStatus b:nth-child(2){margin:0 -1px}
+.pwRow.b,.pwRow.c{margin-top:-1px}
+.pw b.pwBar b:nth-child(2){margin:-1px 0}
+/* On narrow screens the middle strip is only a few pixels wide: instead of squeezing the whole strip into them (which blends the address field into a visible smear), show its left edge at natural scale and stretch it only when it is wider than it. */
+.pwRow b:nth-child(2){background-size:max(100%,calc(var(--u) * 255)) calc(var(--u) * 266)}
+.pwStatus b:nth-child(2){background-size:max(100%,calc(var(--u) * 935)) 100%}
+.pw b.pwBar b:nth-child(2){background-size:100% max(100%,calc(var(--u) * 460))}
+/* Short portrait phones (e.g. 360x640): the open handset needs a little more room to stay inside the page area. */
+@media(max-width:899px) and (orientation:portrait) and (max-height:700px){body:has(.world.pink-webcore) main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(120px,calc((var(--pwh) - 118px) / (2 * var(--base-half) + .073))),360px)}}
+
+/* ---- Compact Browser (set by useCompact in Themes.tsx when the free height is too small for the full frame) ---------------------------------------------
+   Kept: strawberry + title bar, the about:blank address bar, the grid page, colours and borders. Dropped: menu bar, toolbar, status bar and the mail window.
+   Devices then get the whole page; a page taller than the screen (a landscape phone) scrolls INSIDE the page area, like a web page in a browser. */
+body[data-pw-compact] .pw{--u:min(calc(100cqw / 1200),calc(100cqh / 1000),.8px)}
+body[data-pw-compact] .pwRow.b,body[data-pw-compact] .pwStatus,body[data-pw-compact] .pwMail{display:none}
+body[data-pw-compact] .pwEyeWall{display:none}
+body[data-pw-compact]:has(.world.pink-webcore){--pwu:min(calc(100vw / 1200),calc(100dvh / 1000),.8px);--pwt:calc(143 * var(--pwu) + env(safe-area-inset-top,0px));--pwb:env(safe-area-inset-bottom,0px)}
+body[data-pw-compact]:has(.world.pink-webcore) main:not(.dress){overflow-y:auto;align-content:safe center;padding-bottom:6px}
+@media(max-width:899px) and (orientation:portrait){
+ body[data-pw-compact]:has(.world.pink-webcore) main:not(.dress){padding-bottom:50px}
+ body[data-pw-compact]:has(.world.pink-webcore) main:not(.dress) .handset:is(.open,.opening){--reference-width:min(92vw,max(120px,calc((var(--pwh) - 62px) / (2 * var(--base-half) + .073))),360px)}
+ body[data-pw-compact]:has(.world.pink-webcore) main:not(.dress) .handset.closed{width:calc(min(74vw,calc((var(--pwh) - 62px) / var(--base-half)),390px) * var(--width-factor))}
+ body[data-pw-compact]:has(.world.pink-webcore) main:not(.dress) .pocket.studioPlayer{width:min(92vw,max(150px,calc((var(--pwh) - 62px) / 1.84)),520px)}
+}
+
+/* Hidden Help: an invisible fixed hit area (outside the wallpaper layer, so never part of a Snapshot) over the word "Help" of the drawn menu bar (x 533-599 of the 1200-wide frame, inside the menu band); no look, no cursor, no hover change. At small scales it keeps a 32 x 30 px minimum, centred on the word. Gone with the menu bar in Compact Browser. */
+.pwHelp{position:fixed;z-index:1;left:calc(var(--pwu) * 566 + env(safe-area-inset-left,0px));top:calc(var(--pwu) * 65 + env(safe-area-inset-top,0px));width:max(calc(var(--pwu) * 66),32px);height:max(calc(var(--pwu) * 50),30px);transform:translateX(-50%);background:none;border:0;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}body[data-pw-compact] .pwHelp{display:none}
+/* the black screen: hard cut in and out (no transition), covers the whole visible area above everything; the line fades in after a silent black beat */
+.pwVoid{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;outline:0;cursor:default;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.pwVoid span{font:400 20px/1.3 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#f4f4f4;white-space:nowrap;letter-spacing:0;text-align:center;filter:blur(.8px);text-shadow:none;opacity:0;animation:pwVoidIn var(--pwv-fade) linear var(--pwv-black) forwards}
+@keyframes pwVoidIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pwVoid span{animation:pwVoidShow 0s linear var(--pwv-black) forwards}@keyframes pwVoidShow{to{opacity:1}}}

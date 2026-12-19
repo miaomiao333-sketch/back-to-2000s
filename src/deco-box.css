@@ -1,0 +1,82 @@
+main.dress{display:grid;grid-template-columns:260px 334px;gap:16px 48px;align-content:center;justify-content:center;align-items:center;padding:16px}
+main.dress .decoDrawer{background:#fff1f7;color:#663953;text-align:left;padding:5px;border:1px solid #a8517b;border-radius:5px;box-shadow:inset 1px 1px white,inset -1px -1px #e5a3c2,3px 4px 0 #71486342;font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;width:100%;max-height:84dvh;overflow:hidden}
+.decoDrawer h2{display:flex;align-items:center;gap:10px;padding:6px 10px;margin:0;background:linear-gradient(90deg,#db75a6,#ef9ec4 62%,#fac5dd);color:#572342;border-top:1px solid #ffe6f3;border-bottom:1px solid #b86590}.decoDrawer h2 small{font:10px monospace;letter-spacing:1px}.decoDrawer h2:after{content:'';margin-left:auto;width:38px;height:8px;background:repeating-linear-gradient(#fff8 0 1px,transparent 1px 3px)}
+.decoDrawer .drawerBody{background:#fffbf4;padding:9px;border:1px solid #e3b2c8;border-radius:4px;overflow:auto;min-height:0;overscroll-behavior:contain}.decoDrawer fieldset{margin:0 0 5px;background:none;border:0;padding:0}.decoDrawer legend{font-size:13px;font-weight:bold;padding:0 0 6px}
+.decoDrawer .drawerTabs,.decoDrawer footer{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:none;padding:0;margin:0;border:0}.decoDrawer button{border:1px solid #c983a7;background:linear-gradient(#fffafc,#f9dfed);box-shadow:inset 1px 1px white,inset -1px -1px #e9bfd3;border-radius:5px;color:#663953;font-size:13px}.decoDrawer button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #ad7693}.decoDrawer button[aria-pressed=true]{border-color:#a8457a;background:#f6d5e8}.decoDrawer .commit{background:linear-gradient(#b65089,#943a6f);color:white}.decoDrawer footer button{min-height:34px}
+.gemTray{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.gemTray button{display:grid;place-items:center;position:relative;gap:3px;background:radial-gradient(ellipse at center,#fff,#faf1f4);padding:6px}.gemTray button[aria-pressed=true]:after{content:'✓';position:absolute;right:4px;top:1px;color:#923468}.gemTray .part,.gemTray .decoFlower{width:42px;height:42px;object-fit:contain}.decoFlower{display:block;position:relative;width:100%;height:100%}.decoFlower i{position:absolute;inset:0}.decoFlower i .part{width:43%;height:58%;margin:auto;transform:rotate(180deg)}.decoFlower>.part{position:absolute;inset:33%;width:34%;height:34%}
+.gemCaption{display:flex;justify-content:space-between;align-items:center;border-top:1px dotted #cf9aae;margin:10px 0 5px;padding-top:8px}.gemPalette{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.gemPalette i{display:block;margin:auto;width:18px;height:18px;border-radius:50%;background-image:radial-gradient(circle at 30% 22%,white,transparent 30%);box-shadow:inset -1px -2px 2px #45254155}.decoDrawer .addGem{width:100%;margin-top:7px;background:#edb1d0;font-weight:bold}.decoDrawer .originalGems{font-size:12px;margin-top:7px}.decoDrawer .itemGrid{grid-template-columns:repeat(4,1fr)}.decoDrawer .itemGrid .part{height:52px;width:100%;object-fit:contain}.decoDrawer .sizeControl{background:none}.decoDrawer .themeChoices{grid-template-columns:repeat(2,1fr)}
+@media(max-width:650px){main.dress{display:flex;min-height:100dvh;flex-direction:column;justify-content:center;gap:4px;padding:4px 8px}main.dress .handset{width:min(60vw,calc(44dvh / 3.12))}main.dress .studioPlayer{width:min(60vw,23dvh)}main.dress .decoDrawer{width:min(100%,420px);max-height:49dvh;gap:4px}.decoDrawer .drawerBody{padding:7px 9px}.gemTray button{padding:3px}.gemTray>.part,.gemTray button>.part,.gemTray .decoFlower{width:32px;height:32px}.decoDrawer h2{display:flex}.decoDrawer .drawerTabs button{min-height:32px}.decoDrawer .itemGrid{grid-template-columns:repeat(4,1fr)}}
+.decoDrawer h2:after{display:none}.decoDrawer h2,.utility h2,.toolDialog h2{background:linear-gradient(105deg,#e5a0c1,#f9e0ef 47%,#d9d5ed 85%,#e1e8fa);color:#643852;border-bottom:1px solid #bf89a8}
+.utility,.toolDialog{background:#fff5f9;color:#60394f;border:1px solid #ae7196;border-radius:6px;padding:6px;box-shadow:inset 0 0 0 2px #fff,0 7px 25px #5b35444d}.utility{box-shadow:0 0 0 100vmax #34243d65}.utility h2,.toolDialog h2{margin:0;padding:7px 10px;font-size:17px;display:flex;align-items:center;justify-content:space-between}.utility fieldset,.toolDialog form{padding:12px}.utility button,.toolDialog button{position:static;width:auto;height:auto;font:inherit;font-size:14px;border:1px solid #c18ca6;border-radius:5px;padding:5px 10px;background:linear-gradient(#fffcfe,#f3dbea);color:#643852;box-shadow:inset 1px 1px white}.utility button:active,.toolDialog button:active{transform:translateY(1px)}.utility .importZone{margin-top:12px;padding:12px;border:1px dashed #cda0b8;background:#fffaf5;display:grid;justify-items:center;gap:6px}.utility .libraryRow{flex-wrap:wrap;padding:6px 0}.utility .libraryRow span{min-width:6em}.toolDialog:open{display:block;inset:0;margin:auto;width:min(88vw,322px);height:fit-content;max-height:85dvh;overflow:auto;z-index:12;text-align:left}.toolDialog::backdrop{background:#36283a66}.toolDialog input{display:block;width:100%;margin:6px 0 12px;padding:8px;border:1px solid #ac819b;font:inherit}.toolDialog footer{display:flex;justify-content:flex-end;gap:6px}
+
+/* Each tether is a child of its own fixed chassis; the cord tip is its local origin. */
+.tether{display:block;position:absolute;pointer-events:none;visibility:visible;z-index:4;width:17%;height:auto;aspect-ratio:40/78;transform:translate(-97.5%,-3.85%);--pendant:142%}
+.phoneTether{left:.6%;top:7.8%}
+.playerTether{left:1%;top:9%}
+.tether svg{display:block;width:100%;height:100%}
+.tether img{position:absolute;left:22.5%;top:91%;width:var(--pendant);height:auto;transform:translateX(-50%);filter:drop-shadow(1px 1px 1px #44354366)}
+.tether[data-kind=cherry]{--pendant:138%}
+.tether[data-kind=bear]{--pendant:120%}
+.tether[data-kind=beads]{--pendant:147%}
+.tether[data-kind=cherry] img{left:14%;top:85%}
+.tether[data-kind=bear] img{left:18%;top:88%}
+.tether[data-kind=beads] img{top:85%}
+/* Gyaru: one wide puffy-vinyl charm shared by phone and MP3; its silver ring (top of the art) hooks the cord loop, so shift the art up by the ring's height */
+.tether[data-kind=gyaru]{--pendant:228%}
+main .handset .phoneTether[data-kind=gyaru]{--pendant:240%;z-index:4}   /* phone: the wide charm hangs in FRONT of the shell (open and closed), so it is mounted on .handset, not on .keys (the lid sits above .keys) */
+main .handset>.phoneTether[data-kind=gyaru]{top:-.25%}   /* .handset starts 2px above .keys; keeps the cord on the same hinge point */
+.tether[data-kind=gyaru] img{left:22.5%;top:91.5%;transform:translate(-48.5%,-14%)}
+.stickers:not(.editing) .sticker{pointer-events:none}
+.photoPreview:open{padding:6px;display:grid;grid-template: auto minmax(0,1fr) / minmax(0,1fr);place-items:stretch;gap:4px;background:#211c25;color:#fff}
+.previewActions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;font:13px monospace}
+.photoPreview .previewActions :is(button,select){position:static;width:auto;height:auto;border:1px solid #ab849d;border-radius:1px;background:#f0dce9;color:#523a4e;font:inherit;padding:4px 8px}
+.previewImage{display:grid;place-items:center;min-width:0;min-height:0}
+.previewImage :is(img,svg){display:block;width:100%;max-width:none;height:100%;max-height:none;min-height:0;object-fit:contain}
+.handset:not([data-painted]):has(.phoneTether) .keys{filter:none;isolation:isolate}
+.handset:not([data-painted]):has(.phoneTether) .keys:before{content:'';display:block;position:absolute;inset:0;z-index:-1;background:inherit;border-radius:inherit;filter:hue-rotate(var(--shell-tone,0deg))}
+.handset:not([data-painted]):has(.phoneTether) .keybed{filter:hue-rotate(var(--shell-tone,0deg))}
+/* Shell lengths change around fixed-size optical and mechanical assemblies. */
+main .handset{width:min(83.6vw,calc((100dvh - 72px) / (2 * var(--half) + .07273)),321.2px)}
+main .handset .keys{aspect-ratio:1 / var(--half)}
+main .handset .keybed{inset:auto 7%;top:50%;transform:translateY(-50%);height:128cqw}
+main .handset .lcd{top:calc(45% - 30.47cqw);height:90.65cqw}
+.handset .lcd .status .pixelFolder{width:16px;height:12px}
+main .handset .phoneTether{left:2.8%;top:0;z-index:-2}
+.handset .keybed :is(.dialkeys,.sidepair) button{border-radius:28% / 36%;box-shadow:inset 0 1px 1px #fffc,0 2px 2px #21182177}
+.handset[data-painted] .keybed :is(.dialkeys,.sidepair) button:before{
+ background:url('./media/cap.webp') center/100% 100%;
+ filter:url(#paint-caps);border-radius:inherit;box-shadow:inset 0 1px 1px #fffb,inset 0 -1px 1px #211c2955
+}
+main .studioPlayer .glass{padding:0}
+@media(max-width:650px){main.dress .handset{width:min(63.8vw,calc(44dvh / (2 * var(--half) + .07273)))}}
+/* Clear resin relief sits over the original cap texture, independently of pigment. */
+.handset .keybed :is(.sidepair,.dialkeys) button{position:relative;isolation:isolate;border-radius:30% / 35%;text-shadow:0 1px 1px #ffffff70}
+.handset .keybed :is(.sidepair,.dialkeys) button:after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 32% 9% at 31% 15%,#ffffffe0,transparent 92%),radial-gradient(ellipse 78% 50% at 44% -3%,#fff9,transparent 92%),radial-gradient(ellipse 50% 12% at 65% 89%,#fffc,transparent 95%);
+box-shadow:inset 1px 1px 1px #fffe,inset -1px -2px 2px #322b3759,inset 2px -3px 3px #fff6,0 1px 1px #39313d88}
+.handset .keybed :is(.sidepair,.dialkeys) button:active:after{opacity:.72}
+main .handset .lcd{left:11%;width:78%;top:18.1%;height:71.3%}
+main .handset .keybed{inset:5% 6% auto;transform:none;height:88%;grid-template-rows:40% 1fr;gap:3%}
+main .handset .phoneTether{left:3.1%;top:-.5%}
+.phoneTether svg{overflow:visible}
+.tether[data-kind=amethyst]{--pendant:94%}
+.tether[data-kind=amethyst] img{left:22.5%;top:95%}
+main .studioPlayer .glass{top:4.8%;height:45.65%;z-index:4}
+.handset .lcd .grid .pixelFolder{width:clamp(23px,22cqw,37px)}
+.handset:not([data-painted]) .insideSide .frame{filter:none}
+.handset:not([data-painted]) .insideSide .panelPigment{filter:hue-rotate(var(--shell-tone,0deg))}
+.studioPlayer:not([data-painted]) .glass{box-shadow:0 0 0 1cqw #28232b,0 0 0 1.3cqw #867380}
+
+main .handset{--hinge-depth:calc(7.273cqw / var(--width-factor,1))}
+main .handset .hingeBar{height:var(--hinge-depth)}
+main .handset .rotor{transform-origin:50% calc(100% + var(--hinge-depth) / 2)}
+
+
+
+/* rotate handle: a small pink knob on a short stalk above the selected gem (edit mode only; it is not part of snapshots) */
+.rotHandle{position:absolute;aspect-ratio:1;pointer-events:none;z-index:6}
+.rotKnob{position:absolute;left:50%;top:calc((.5 - var(--hh,.5)) * 100% - 24px);width:16px;height:16px;margin-left:-8px;border-radius:50%;pointer-events:auto;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 35% 30%,#fff,#ffc7e6 45%,#e0599f);border:2px solid #fff;box-shadow:0 0 0 1px #aa5887,0 1px 3px #5a1d4766}
+.rotKnob:before{content:'';position:absolute;left:50%;top:100%;width:2px;height:10px;margin-left:-1px;background:linear-gradient(#aa5887,#aa588700);pointer-events:none}
+.rotKnob:after{content:'';position:absolute;inset:-9px}   /* generous touch target around the small knob */
+.rotKnob:active{cursor:grabbing}

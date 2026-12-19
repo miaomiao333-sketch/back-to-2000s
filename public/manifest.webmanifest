@@ -1,0 +1,19 @@
+{
+  "name": "Back to 2000s",
+  "short_name": "Back to 2000s",
+  "description": "A nostalgic, customizable photo and meme gallery inspired by 2000s flip phones and MP3 players. Created by Aki.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#ffffff",
+  "theme_color": "#ea83b9",
+  "categories": ["entertainment", "photo"],
+  "icons": [
+    { "src": "icons/icon-192-v5.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-v5.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512-v5.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
